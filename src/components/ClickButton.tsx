@@ -5,24 +5,24 @@ type ClickButtonState = {
   label: string;
 };
 
-// Объект state описывает внутреннее состояние компонента. 
-// Состояние определяется внутри компонента и доступно только из компонента. 
-// В отличие от props значения в state можно изменять.
+// Об'єкт state описує внутрішній стан компонента. 
+// Стан визначається всередині компонента і доступний тільки з компонента. 
+// На відміну від props, значення в state можна змінювати.
 
 export default class ClickButton extends React.Component<{}, ClickButtonState> {
-  // Инициализация state через поле класса (без constructor)
+  // Ініціалізація state через поле класу (без constructor)
   state: ClickButtonState = {
     className: "off",
-    label: "Выключено",
+    label: "Вимкнено",
   };
 
-  // Стрелочный метод — контекст this сохраняется автоматически
+  // Стрілочний метод — контекст this зберігається автоматично
   press = (e: React.MouseEvent<HTMLButtonElement>) => {
     console.log(e);
 
     this.setState((prevState) => ({
       className: prevState.className === "off" ? "on" : "off",
-      label: prevState.label === "Выключено" ? "Включено" : "Выключено",
+      label: prevState.label === "Вимкнено" ? "Увімкнено" : "Вимкнено",
     }));
   };
 
@@ -30,7 +30,7 @@ export default class ClickButton extends React.Component<{}, ClickButtonState> {
     console.log("render");
 
     return (
-      <button onClick={this.press} className={this.state.className}>
+      <button onClick={this.press} className={`modern-toggle ${this.state.className}`}>
         {this.state.label}
       </button>
     );
